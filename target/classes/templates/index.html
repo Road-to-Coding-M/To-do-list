@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>✅ Todo List</h1>
+
+    <form th:action="@{/add}" method="post" th:object="${todo}" class="card">
+        <div class="row">
+            <label for="title">Title</label>
+            <input id="title" type="text" th:field="*{title}" placeholder="What do you need to do?" required>
+            <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title error</div>
+        </div>
+        <div class="row">
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" placeholder="Optional details"></textarea>
+        </div>
+        <div class="row">
+            <label for="dueDate">Due Date</label>
+            <input id="dueDate" type="date" th:field="*{dueDate}">
+        </div>
+        <div class="actions">
+            <button type="submit">Add</button>
+        </div>
+    </form>
+
+    <div class="list">
+        <div class="todo" th:each="t : ${todos}" th:classappend="${t.completed} ? 'done'">
+            <div class="todo-main">
+                <form th:action="@{/{id}/toggle(id=${t.id})}" method="post">
+                    <button type="submit" class="toggle" th:text="${t.completed} ? '⟳' : '✔'">✔</button>
+                </form>
+                <div class="todo-text">
+                    <div class="title" th:text="${t.title}">Sample title</div>
+                    <div class="meta">
+                        <span th:if="${t.dueDate != null}">Due: <span th:text="${t.dueDate}">2025-01-01</span></span>
+                        <span th:if="${t.description != null and !#strings.isEmpty(t.description)}"> • </span>
+                        <span th:text="${t.description}">Description...</span>
+                    </div>
+                </div>
+            </div>
+            <form th:action="@{/{id}/delete(id=${t.id})}" method="post">
+                <button type="submit" class="delete">🗑</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

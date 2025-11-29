@@ -1,0 +1,20 @@
+*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;padding:2rem;background:#0f172a;color:#e2e8f0}
+.container{max-width:820px;margin:0 auto}
+h1{margin:0 0 1rem 0;font-weight:800}
+.card{background:#0b1220;border:1px solid #1f2937;padding:1rem;border-radius:16px;margin-bottom:1.5rem}
+.row{display:flex;flex-direction:column;margin-bottom:0.75rem}
+label{font-size:.9rem;margin-bottom:.25rem;color:#94a3b8}
+input[type=text],input[type=date],textarea{background:#0a0f1a;border:1px solid #334155;color:#e2e8f0;padding:.6rem .7rem;border-radius:10px;outline:none}
+textarea{min-height:80px;resize:vertical}
+.actions{display:flex;justify-content:flex-end}
+button{border:0;background:#22c55e;color:#0b1220;font-weight:700;padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+.error{color:#fca5a5;font-size:.85rem;margin-top:.25rem}
+.list{display:flex;flex-direction:column;gap:.6rem}
+.todo{display:flex;align-items:center;justify-content:space-between;background:#0b1220;border:1px solid #1f2937;padding:.6rem;border-radius:12px}
+.todo.done .title{text-decoration:line-through;opacity:.7}
+.todo-main{display:flex;gap:.6rem;align-items:center}
+.todo .toggle{background:#38bdf8}
+.todo .delete{background:#ef4444}
+.title{font-weight:700}
+.meta{color:#94a3b8;font-size:.9rem}
